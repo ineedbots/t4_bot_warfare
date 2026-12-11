@@ -272,7 +272,7 @@ start_chat_watch()
 			case "connection":
 				self thread bot_chat_connection_player_watch( a, b, c, d, e, f, g );
 				break;
-
+				
 			case "chat":
 				self thread bot_chat_chat_player_watch( a, b, c, d, e, f, g );
 				break;
@@ -494,16 +494,16 @@ endgame_chat()
 	{
 		player = level.players[ i ];
 		
-		if ( player.pers[ "score" ] > b )
+		if ( player.score > b )
 		{
 			winner = player;
-			b = player.pers[ "score" ];
+			b = player.score;
 		}
 		
-		if ( player.pers[ "score" ] < w )
+		if ( player.score < w )
 		{
 			loser = player;
-			w = player.pers[ "score" ];
+			w = player.score;
 		}
 	}
 	
@@ -511,7 +511,7 @@ endgame_chat()
 	{
 		winningteam = maps\mp\gametypes\_globallogic::getwinningteam();
 		
-		if ( self.pers[ "team" ] == winningteam )
+		if ( self.team == winningteam )
 		{
 			switch ( randomint( 21 ) )
 			{
@@ -544,7 +544,7 @@ endgame_chat()
 					break;
 					
 				case 7:
-					self BotDoChat( 20, "^" + ( randomint( 6 ) + 1 ) + "My team " + self.pers[ "team" ] + " always wins!!" );
+					self BotDoChat( 20, "^" + ( randomint( 6 ) + 1 ) + "My team " + self.team + " always wins!!" );
 					break;
 					
 				case 8:
@@ -655,7 +655,7 @@ endgame_chat()
 						break;
 						
 					case 5:
-						self BotDoChat( 20, "^" + ( randomint( 6 ) + 1 ) + "My team " + self.pers[ "team" ] + " always loses!!" );
+						self BotDoChat( 20, "^" + ( randomint( 6 ) + 1 ) + "My team " + self.team + " always loses!!" );
 						break;
 						
 					case 2:
@@ -938,7 +938,9 @@ bot_chat_streak( streakCount )
 	
 	if ( streakCount == 7 )
 	{
-		if ( isdefined( self.pers[ "hardPointItem" ] ) && self.pers[ "hardPointItem" ] == "dogs_mp" )
+		killstreak = self.pers[ "hardPointItem" ];
+		
+		if ( isdefined( killstreak ) && killstreak == "dogs_mp" )
 		{
 			switch ( randomint( 1 ) )
 			{
